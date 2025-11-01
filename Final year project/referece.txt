@@ -1,0 +1,3 @@
+machine learning model : classification model
+layer: CNN Algorithm (Convolutional neural network)
+db : sqllite

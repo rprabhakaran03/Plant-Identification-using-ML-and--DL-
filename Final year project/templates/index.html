@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIdentification</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/f144e521ca.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/dynamsoft-camera-enhancer@2.1.0/dist/dce.js"></script>
+    <script src="../static/js/run.js"></script>
+	<style>
+.result-container { margin-top: 20px; }
+        .plant-card { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            background-color: #f9f9f9; 
+        }
+        .plant-card h3 { margin: 0; color: #007bff; }
+        .plant-card p { margin: 5px 0; }
+    .result-card {
+        background-color: #f9f9f9;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 15px 0;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .result-card:hover {
+        transform: scale(1.02);
+    }
+
+    .result-card h3 {
+        color: #2c7a2c;
+        font-size: 20px;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #2c7a2c;
+        padding-bottom: 5px;
+    }
+
+    .result-card p {
+        font-size: 16px;
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .result-card p strong {
+        color: #444;
+    }
+
+    .uses-container {
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 10px;
+        color: #2c3e50;
+    }
+
+    pre#uses {
+        background: #eef;
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 15px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+    </style>
+
+</head>
+
+<body>
+  <!--navbar-->
+    <header>
+        <h2 class="logo">Plant Uses</h2>
+    <nav class="navigation">
+        <a href="/" class="active" >Home</a>
+        <a href="#discription">About-Us</a>
+    
+        <a href="/profile">Profile</a>
+        <div id="google_translate_element"></div>
+
+
+    </nav>
+    </header>
+    <!--top_header-->
+    <section class="parallax">
+        <img src="../static/images/hill1.png" id="hill1">
+        <img src="../static/images/hill2.png" id="hill2">
+        <img src="../static/images/hill3.png" id="hill3">
+        <img src="../static/images/hill4.png" id="hill4">
+        <img src="../static/images/hill5.png" id="hill5">
+        <img src="../static/images/tree.png" id="tree">
+        <h2 id="text">Plant-Identification</h2>
+        <a href="#image">
+        <div id="camera">
+        <li class="icon facebook">
+            <span class="tooltip">Open Camera</span>
+            <span class="icc"><i class="fa-solid fa-camera"></i></span>
+          </li>
+          </div>
+          </a>
+        <img src="../static/images/leaf.png" id="leaf">
+        <img src="../static/images/plant.png" id="plant">
+        </section>
+        
+    <section class="sec" id="discription">
+      <!--discription-->
+      <div class="reveal">
+        <div class="discription">
+            <div class="content">
+            <h2>Description</h2>
+            <p>Image processing and machine learning algorithms have the potential to revolutionize the identification of medicinal plants and raw materials.
+              These technologies can provide accurate and efficient identification, reducing the time and effort required for manual identification methods.
+              By automating the identification process, these technologies can help ensure the quality and safety of medicinal products and raw materials.
+              These technologies offer a more efficient and accurate approach compared to traditional methods. The use of image processing and machine learning can help in the development of new drugs and medicines.</p>
+            </div>   
+            <div class="main"><div class="scene"><div class="plant"><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div><div class="img"><div class="img__content"><img src="../static/images/plant-transparent.png"></div></div></div><div class="shadow"></div></div></div>    
+        </div>
+      </div>
+        <hr class="separator separator--line">
+        <hr class="separator separator--dots">
+        <!--tutorial video-->
+        <div class="reveal fade-zoom">
+        <div class="video" id="video">
+            <h1>How to scan your input plant?</h1>
+            <iframe id="yt" src="£">
+              
+            </iframe>
+        </div>
+        </div>
+
+        <hr class="separator separator--line" />
+        <hr class="separator separator--dots" />
+
+        <!--upload a image-->
+
+        <div class="reveal fade-right">
+        <div class="image" id="image">
+            <h1>Upload Your Image To Identify</h1>
+            <div class="btn">   
+              
+                <div id="enhancerUIContainer"><img id="framepic" src="../static/images/cover.jpg"> </div>       
+                <button onclick="cameras()" id="open-camera">Open Camera</button>
+                <form id="capture-form" action="/save-image" method="post" enctype="multipart/form-data">
+                <input type="submit" name="cap" id="capture" >
+                </form>
+                <button onclick="opens()" id="upload-img">Upload Image</button>
+                <div class="butt" id="butt">
+                    <div class="zone">
+                      <form id="myform" >
+                        <div id="dropZ">
+                          <i class="fa fa-cloud-upload"></i>
+                          <button onclick="closes()">close</button>
+                          <div>Drag and drop your file here</div>                    
+                          <span>OR</span>
+                          <div class="selectFile">       
+                            <label for="file">Select file</label>                   
+                            <input type="file" name="file" id="file" required>
+                            <a href="/save-image"><input type="submit" value="submit"  name="submit" id="ms" ></a>
+                          </div>
+                          <p>File size limit : 10 MB</p>
+                        </div>
+                      </form>
+                      </div>
+                </div>
+            </div>
+            
+        </div>
+        </div>
+        <hr class="separator separator--line" />
+        <hr class="separator separator--dots" />
+    </section>
+    <div class="final">
+      <div>
+        <pre id="results" style="white-space: break-spaces;">
+        </pre>
+    </div>
+    <div>
+        <span style="font-weight: bold;">Common Name:</span> 
+        <pre id="common_name" style="white-space: break-spaces;">
+        </pre>
+      </div>
+      <div>
+        <span style="font-weight: bold;">Accuracy:</span> 
+        <pre id="images" style="white-space: break-spaces;">
+      </pre>
+      </div>
+      <div>
+        <span style="font-weight: bold;">Family Name:</span> 
+        <pre id="family" style="white-space: break-spaces;">
+    </pre>
+      </div>
+
+      <div class="ti">
+       <span style="font-weight: bold;">Related Image:</span>  <img src="" alt="" srcset="" id="img3">
+        </pre>
+      </div>
+      <div class="ti" id="map1">
+        <span style="font-weight: bold;">Geographical Location:</span> 
+        <img src="../static/images/map.png" alt="" srcset="" id="map">
+         </pre>
+       </div>
+       <div>
+    <span class="uses-container">Uses:</span> 
+    <pre id="uses">Medicinal Uses</pre>
+    <div id="resultContainer"></div>
+	</div>
+
+
+
+
+
+
+           
+
+
+
+
+
+      <div>
+        <pre id="results" style="white-space: break-spaces;">
+</pre>
+      </div>
+      <div>
+        <pre id="results" style="white-space: break-spaces;">
+</pre>
+      </div>
+      <div>
+        <pre id="html" style="white-space: break-spaces;">
+</pre>
+      </div>
+    </div>
+<h3 id="family"></h3>
+<div id="family_details"></div>
+    <!--footer-->
+
+    <footer>
+      <div class="footer">
+      <div class="row">
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-instagram"></i></a>
+      <a href="#"><i class="fa fa-youtube"></i></a>
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      </div>
+      
+      <div class="row">
+      <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#discription">About-Us</a></li>
+      <li><a href="#video">How to analyse our input?</a></li>
+      <li><a href="#image">Analyse your input</a></li>
+      <li><a href="#">Profile</a></li>
+      </ul>
+      </div>
+      
+      <div class="row">
+      Plant Identification Copyright © 2025 - All rights reserved  
+      </div>
+      </div>
+      </footer>
+    <script src="../static/js/script.js"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script type="text/javascript">
+      let lang = document.getElementsByClassName('.VIpgJd-ZVi9od-ORHb');
+      function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en'}, 
+            'google_translate_element');
+            
+      }
+  </script> 
+
+
+<!-- 
+
+  <script>
+    $.ajax({
+  type: "POST",
+  url: "/",
+  data: { param: text}
+}).done(function( o ) {
+  const lan=getElementsByID(google_translate_element)
+   return google_translate_element
+}); 
+
+  </script>
+  -->
+
+<script>
+    async function fetchDetails() {
+        let familyName = document.getElementById('family').value.trim();
+        if (!familyName) {
+            alert("Please enter a family name.");
+            return;
+        }
+
+        let response = await fetch('/get_family_details', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ family: familyName })
+        });
+
+        let data = await response.json();
+        let resultContainer = document.getElementById('resultContainer');
+        resultContainer.innerHTML = ""; // Clear previous content
+console.log('sdff', data);
+
+        if (data.error) {
+            resultContainer.innerHTML = `<p style="color: red;">${data.error}</p>`;
+            return;
+        }
+
+        if (!data.details || data.details.length === 0) {
+            resultContainer.innerHTML = `<p>No records found for <b>${data.family_name}</b>.</p>`;
+            return;
+        }
+
+        // Display formatted details
+        data.details.forEach((plant) => {
+console.log("Plant", plant);
+            let plantCard = document.createElement("div");
+            plantCard.classList.add("plant-card");
+            plantCard.style.border = "1px solid #ddd";
+            plantCard.style.padding = "10px";
+            plantCard.style.margin = "10px 0";
+            plantCard.style.borderRadius = "5px";
+            plantCard.style.backgroundColor = "#f9f9f9";
+
+            plantCard.innerHTML = `
+                <h3 style="color: green;">${plant["Common_name"] || "Unknown Plant"}</h3>
+                <p><strong>Botanical Name:</strong> ${plant["Botanical name"] || "N/A"}</p>
+                <p><strong>Family:</strong> ${plant["Family"]?.replace(/\"/g, '') || "N/A"}</p>
+                <p><strong>Genus:</strong> ${plant["Genus"] || "N/A"}</p>
+                <p><strong>Order:</strong> ${plant["Order"] || "N/A"}</p>
+                <p><strong>Phylum:</strong> ${plant["Phylum"] || "N/A"}</p>
+                <p><strong>Class:</strong> ${plant["Class"] || "N/A"}</p>
+                <p><strong>Edible Parts:</strong> ${plant["Edible parts"] || "N/A"}</p>
+                <p><strong>Diseases:</strong> ${plant["Diseases"] || "N/A"}</p>
+                <p><strong>Climate:</strong> ${plant["climate"] || "N/A"}</p>
+                <p><strong>Description:</strong> ${plant["description"] || "N/A"}</p>
+                <p><strong>Toxicity:</strong> ${plant["Toxicity"] || "N/A"}</p>
+                <p><strong>Inflorescence:</strong> ${plant["inflorescence"] || "N/A"}</p>
+                <p><strong>Phyllotaxy:</strong> ${plant["phyllotaxy"] || "N/A"}</p>
+                <p><strong>Medicinal Uses:</strong> ${plant["Medicinal Uses "]?.trim() || "N/A"}</p>
+            `;
+
+            resultContainer.appendChild(plantCard);
+        });
+    }
+</script>
+
+</body>
+
+</html>
